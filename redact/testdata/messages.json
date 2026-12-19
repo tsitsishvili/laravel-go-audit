@@ -1,0 +1,118 @@
+[
+    {
+        "in": "",
+        "out": ""
+    },
+    {
+        "in": "Connection failed",
+        "out": "Connection failed"
+    },
+    {
+        "in": "Request to https://api.example.com/v1/pay?token=abc123&x=1 failed",
+        "out": "Request to https://api.example.com/v1/pay?[REDACTED] failed"
+    },
+    {
+        "in": "cURL error 28: https://user:pass@api.example.com/path timed out.",
+        "out": "cURL error 28: https://api.example.com/path timed out."
+    },
+    {
+        "in": "See https://example.com/docs#section, then retry",
+        "out": "See https://example.com/docs#[REDACTED], then retry"
+    },
+    {
+        "in": "GET /orders?status=paid returned 500",
+        "out": "GET /orders?[REDACTED] returned 500"
+    },
+    {
+        "in": "Retry? Maybe later.",
+        "out": "Retry? Maybe later."
+    },
+    {
+        "in": "What? No. status?code=5",
+        "out": "What? No. status?[REDACTED]"
+    },
+    {
+        "in": "Authorization: Bearer abc.def.ghi rejected",
+        "out": "Authorization: [REDACTED] rejected"
+    },
+    {
+        "in": "proxy-authorization=Basic dXNlcjpwYXNz failed",
+        "out": "proxy-authorization=[REDACTED] failed"
+    },
+    {
+        "in": "invalid password=hunter2, try again",
+        "out": "invalid password=[REDACTED], try again"
+    },
+    {
+        "in": "api_key: 'sk_live_123' is invalid",
+        "out": "api_key: [REDACTED] is invalid"
+    },
+    {
+        "in": "token=abc; secret = \"s3cr3t\"; ok",
+        "out": "token=[REDACTED]; secret = [REDACTED]; ok"
+    },
+    {
+        "in": "Provider said {\"error\":\"bad\",\"password\":\"hunter2\",\"cvv\":123,\"token\":null,\"amount\":5}",
+        "out": "Provider said {\"error\":\"bad\",\"password\":\"[REDACTED]\",\"cvv\":\"[REDACTED]\",\"token\":\"[REDACTED]\",\"amount\":5}"
+    },
+    {
+        "in": "Bearer eyJhbGciOi.payload.sig expired",
+        "out": "Bearer [REDACTED] expired"
+    },
+    {
+        "in": "access-token=xyz refresh_token: abc credential=foo cookie=sid signature=ab12 hmac=ff",
+        "out": "access-token=[REDACTED] refresh_token: [REDACTED] credential=[REDACTED] cookie=[REDACTED] signature=[REDACTED] hmac=[REDACTED]"
+    },
+    {
+        "in": "//cdn.example.com/a.js?v=1 blocked",
+        "out": "//cdn.example.com/a.js?[REDACTED] blocked"
+    },
+    {
+        "in": "ftp://anon:secret@files.example.com/x",
+        "out": "ftp://files.example.com/x"
+    },
+    {
+        "in": "Error (https://x.test/a?b=c).",
+        "out": "Error (https://x.test/a?[REDACTED]"
+    },
+    {
+        "in": "password is wrong",
+        "out": "password is wrong"
+    },
+    {
+        "in": "PASSWORD=Abc SECRET: zzz",
+        "out": "PASSWORD=[REDACTED] SECRET: [REDACTED]"
+    },
+    {
+        "in": "{\"card_number\":\"4111 1111 1111 1111\",\"card-holder\":\"A B\",\"iban\":\"GE00\",\"pan\": 4111}",
+        "out": "{\"card_number\":\"[REDACTED]\",\"card-holder\":\"[REDACTED]\",\"iban\":\"[REDACTED]\",\"pan\": \"[REDACTED]\"}"
+    },
+    {
+        "in": "two urls http://a.test/x?y=1 and https://u:p@b.test/#frag end",
+        "out": "two urls http://a.test/x?[REDACTED] and https://b.test/#[REDACTED] end"
+    },
+    {
+        "in": "apikey=1 api-key=2 accessToken=3 passcode: 4444",
+        "out": "apikey=[REDACTED] api-key=[REDACTED] accessToken=[REDACTED] passcode: [REDACTED]"
+    },
+    {
+        "in": "password\u000b=\u000bnull.",
+        "out": "password\u000b=\u000b[REDACTED]"
+    },
+    {
+        "in": "{\"password\":\u000b123}",
+        "out": "{\"password\":\u000b\"[REDACTED]\"}"
+    },
+    {
+        "in": "https://user:pa\u000bss@host.test/x",
+        "out": "https://user:pa\u000bss@host.test/x"
+    },
+    {
+        "in": "ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული  password=abc",
+        "out": "ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული ქართული "
+    },
+    {
+        "in": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaქ",
+        "out": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+]

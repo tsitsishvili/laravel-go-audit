@@ -1,0 +1,888 @@
+[
+    {
+        "name": "json object",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body_b64": "eyJhbW91bnQiOjUsImNhcmQiOnsiY3Z2IjoiMTIzIiwibnVtYmVyIjoiNDExMSJ9LCJjdXN0b21lciI6eyJlbWFpbCI6ImFAYi5jIiwibmFtZSI6IkFkYSJ9LCJub3RlIjoib2siLCJwYXNzd29yZCI6IngifQ==",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": true,
+        "out": {
+            "body": {
+                "amount": 5,
+                "card": "[REDACTED]",
+                "customer": {
+                    "email": "[REDACTED]",
+                    "name": "Ada"
+                },
+                "note": "ok",
+                "password": "[REDACTED]"
+            },
+            "has_body": true,
+            "preview": "{\"amount\":5,\"card\":\"[REDACTED]\",\"customer\":{\"email\":\"[REDACTED]\",\"name\":\"Ada\"},\"note\":\"ok\",\"password\":\"[REDACTED]\"}",
+            "hash": "sha256:b2a39e562b0e12a6d3bbbfd43760ec11c7ba22fc8d4c6597c5caaa247a9ddb89",
+            "truncated": false
+        }
+    },
+    {
+        "name": "json unicode and slashes",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body_b64": "eyJwYXRoIjoiYS9iIiwidGV4dCI6IuGDpeGDkOGDoOGDl+GDo+GDmuGDmCA8Yj4mPC9iPiJ9",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": true,
+        "out": {
+            "body": {
+                "path": "a/b",
+                "text": "ქართული <b>&</b>"
+            },
+            "has_body": true,
+            "preview": "{\"path\":\"a/b\",\"text\":\"ქართული <b>&</b>\"}",
+            "hash": "sha256:c56f8518caeaa25f1ec0988d0565592dafe9e8c5aaf59054be33cbf29805679e",
+            "truncated": false
+        }
+    },
+    {
+        "name": "json list",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body_b64": "W3sicGFzc3dvcmQiOiJ4In0seyJvayI6MX1d",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": true,
+        "out": {
+            "body": [
+                {
+                    "password": "[REDACTED]"
+                },
+                {
+                    "ok": 1
+                }
+            ],
+            "has_body": true,
+            "preview": "[{\"password\":\"[REDACTED]\"},{\"ok\":1}]",
+            "hash": "sha256:a400ff2789fbc673a3b4ca5f4274d54784f56f653490f95084804e4d5b00fa58",
+            "truncated": false
+        }
+    },
+    {
+        "name": "json unsorted keys",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body_b64": "eyJ6ZXRhIjoxLCJhbHBoYSI6eyJ0b2tlbiI6InQiLCJiIjoyfX0=",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": false,
+        "out": {
+            "body": {
+                "zeta": 1,
+                "alpha": {
+                    "token": "[REDACTED]",
+                    "b": 2
+                }
+            },
+            "has_body": true,
+            "preview": "{\"zeta\":1,\"alpha\":{\"token\":\"[REDACTED]\",\"b\":2}}",
+            "hash": "sha256:c2c1ebae642682e34ca520ac5aca655b6b18bc87dcb42445d46dd1e0efb8e78f",
+            "truncated": false
+        }
+    },
+    {
+        "name": "json string",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body_b64": "Imp1c3QgYSBzdHJpbmci",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": false,
+        "out": {
+            "body": null,
+            "has_body": false,
+            "preview": null,
+            "hash": "hmac-sha256:8168779737c6f798e83f18c5a299dd9333c98536514939c5927cb5b82adb62fe",
+            "truncated": false
+        }
+    },
+    {
+        "name": "json number",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body_b64": "MTIz",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": false,
+        "out": {
+            "body": null,
+            "has_body": false,
+            "preview": null,
+            "hash": "hmac-sha256:69c28a4005c61763ddca6a767870a2e85a5eb28c58ad54d84ca2a07f0d079d55",
+            "truncated": false
+        }
+    },
+    {
+        "name": "json null",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body_b64": "bnVsbA==",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": false,
+        "out": {
+            "body": null,
+            "has_body": false,
+            "preview": null,
+            "hash": "hmac-sha256:8ec9ab1cbd2ed9ad8bd0965c473daf3f249956241b228df02d6217e7c5905b9f",
+            "truncated": false
+        }
+    },
+    {
+        "name": "json with trailing text",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body_b64": "eyJhIjoxfSB0cmFpbGluZw==",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": false,
+        "out": {
+            "body": null,
+            "has_body": false,
+            "preview": null,
+            "hash": "hmac-sha256:7c9df3c833a887c7d86a431b2ef4b797714e67ccf57a86fcd48547c80a8e2f2c",
+            "truncated": false
+        }
+    },
+    {
+        "name": "json without a content type",
+        "headers": [],
+        "body_b64": "eyJ0b2tlbiI6InQifQ==",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": true,
+        "out": {
+            "body": {
+                "token": "[REDACTED]"
+            },
+            "has_body": true,
+            "preview": "{\"token\":\"[REDACTED]\"}",
+            "hash": "sha256:892ea38b9d04f56458606a227d2f37d16795af81985f891799f9c1eca2eab250",
+            "truncated": false
+        }
+    },
+    {
+        "name": "form with brackets",
+        "headers": {
+            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+        },
+        "body_b64": "ZW1haWw9YSU0MGIuYyZuYW1lPUFkYStMJmNhcmRbbnVtYmVyXT00MTExJmNhcmRbY3Z2XT0xMjMmdGFnc1tdPWEmdGFnc1tdPWImcGxhaW49MSZtZXRhW293bmVyXVtlbWFpbF09eCU0MHkueiZtZXRhW293bmVyXVtpZF09Nw==",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": false,
+        "out": {
+            "body": {
+                "email": "[REDACTED]",
+                "name": "Ada L",
+                "card": "[REDACTED]",
+                "tags": [
+                    "a",
+                    "b"
+                ],
+                "plain": "1",
+                "meta": {
+                    "owner": {
+                        "email": "[REDACTED]",
+                        "id": "7"
+                    }
+                }
+            },
+            "has_body": true,
+            "preview": "{\"email\":\"[REDACTED]\",\"name\":\"Ada L\",\"card\":\"[REDACTED]\",\"tags\":[\"a\",\"b\"],\"plain\":\"1\",\"meta\":{\"owner\":{\"email\":\"[REDACTED]\",\"id\":\"7\"}}}",
+            "hash": "sha256:743ace7d608cff613477a8f6718016cc4aeb503718df352d464afae4c7d6767d",
+            "truncated": false
+        }
+    },
+    {
+        "name": "form repeated and encoded",
+        "headers": {
+            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+        },
+        "body_b64": "YT0xJmE9MiZxPWErYiUyMGMmZW1wdHk9JnVzZXIubmFtZT14JiY=",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": false,
+        "out": {
+            "body": {
+                "a": "2",
+                "q": "a b c",
+                "empty": "",
+                "user_name": "[REDACTED]"
+            },
+            "has_body": true,
+            "preview": "{\"a\":\"2\",\"q\":\"a b c\",\"empty\":\"\",\"user_name\":\"[REDACTED]\"}",
+            "hash": "sha256:8707026bb6694899da957e7e2504085a66a4da4e0369aac493d7c707267f4632",
+            "truncated": false
+        }
+    },
+    {
+        "name": "form scalar then array",
+        "headers": {
+            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+        },
+        "body_b64": "YT0xJmFbYl09MiZjW2RdPTMmYz00",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": false,
+        "out": {
+            "body": {
+                "a": {
+                    "b": "2"
+                },
+                "c": "4"
+            },
+            "has_body": true,
+            "preview": "{\"a\":{\"b\":\"2\"},\"c\":\"4\"}",
+            "hash": "sha256:6a4d1e61be3a73100a4fcf000b6ed8d11756b4f6c74545749b734b9396fd620b",
+            "truncated": false
+        }
+    },
+    {
+        "name": "form indexed",
+        "headers": {
+            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+        },
+        "body_b64": "aXRlbXNbMF1bc2t1XT1BJml0ZW1zWzBdW3Rva2VuXT10Jml0ZW1zWzFdW3NrdV09Qg==",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": false,
+        "out": {
+            "body": {
+                "items": [
+                    {
+                        "sku": "A",
+                        "token": "[REDACTED]"
+                    },
+                    {
+                        "sku": "B"
+                    }
+                ]
+            },
+            "has_body": true,
+            "preview": "{\"items\":[{\"sku\":\"A\",\"token\":\"[REDACTED]\"},{\"sku\":\"B\"}]}",
+            "hash": "sha256:0ee728b8eac56d5707536af1630e83cca574f0184e612ba04844a8123e76ba53",
+            "truncated": false
+        }
+    },
+    {
+        "name": "form pair without equals",
+        "headers": {
+            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+        },
+        "body_b64": "ZmxhZyZhPTE=",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": false,
+        "out": {
+            "body": null,
+            "has_body": false,
+            "preview": null,
+            "hash": "hmac-sha256:72a043dbfa3550cdbe13762bc7254dad0ab49b4f4f538e3b41e65fd6dc5037fe",
+            "truncated": false
+        }
+    },
+    {
+        "name": "form unclosed after a closed bracket",
+        "headers": {
+            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+        },
+        "body_b64": "Y2FyZFswXVswNT1YJnBpblswNV1bLTFdWzFlMz1ZJm9rPTE=",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": false,
+        "out": {
+            "body": {
+                "card": "[REDACTED]",
+                "pin": "[REDACTED]",
+                "ok": "1"
+            },
+            "has_body": true,
+            "preview": "{\"card\":\"[REDACTED]\",\"pin\":\"[REDACTED]\",\"ok\":\"1\"}",
+            "hash": "sha256:8618ca2478af2b161071c6883a576446a9e2550812e64113e7e43f5f909fe580",
+            "truncated": false
+        }
+    },
+    {
+        "name": "form unclosed at the first level",
+        "headers": {
+            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+        },
+        "body_b64": "YVtlbWFpbFs9WCZiW2MrZC5lPVkmZi5nK2g9WiZpW2pbaz1X",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": false,
+        "out": {
+            "body": {
+                "a_email_": "[REDACTED]",
+                "b_c_d_e": "Y",
+                "f_g_h": "Z",
+                "i_j_k": "W"
+            },
+            "has_body": true,
+            "preview": "{\"a_email_\":\"[REDACTED]\",\"b_c_d_e\":\"Y\",\"f_g_h\":\"Z\",\"i_j_k\":\"W\"}",
+            "hash": "sha256:c0f3d98a0672d20e19208071f10638851bcc4f9216e42f2d5020a34c4b1c75be",
+            "truncated": false
+        }
+    },
+    {
+        "name": "form nul in a key",
+        "headers": {
+            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+        },
+        "body_b64": "bW9iaWxlJTAwPVgmYSUwMGJbY109WSZvaz0x",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": false,
+        "out": {
+            "body": {
+                "mobile": "[REDACTED]",
+                "a": "Y",
+                "ok": "1"
+            },
+            "has_body": true,
+            "preview": "{\"mobile\":\"[REDACTED]\",\"a\":\"Y\",\"ok\":\"1\"}",
+            "hash": "sha256:391beddf2964077d28b776d9d3851f5836d8a7c418ccbbcb75a035bd3710c7e4",
+            "truncated": false
+        }
+    },
+    {
+        "name": "form stray percent",
+        "headers": {
+            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+        },
+        "body_b64": "bm90ZT01MCUmZW1haWw9YSV6eiZxPSU0Jm9rPSU0MQ==",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": false,
+        "out": {
+            "body": {
+                "note": "50%",
+                "email": "[REDACTED]",
+                "q": "%4",
+                "ok": "A"
+            },
+            "has_body": true,
+            "preview": "{\"note\":\"50%\",\"email\":\"[REDACTED]\",\"q\":\"%4\",\"ok\":\"A\"}",
+            "hash": "sha256:6afdf7d5219ef2d912e8ce17ff4086494058c45c005c611d5c7c2db04dfee5f2",
+            "truncated": false
+        }
+    },
+    {
+        "name": "form keys starting with a bracket",
+        "headers": {
+            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+        },
+        "body_b64": "W3hdPTEmW109MiZhPTM=",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": false,
+        "out": {
+            "body": {
+                "a": "3"
+            },
+            "has_body": true,
+            "preview": "{\"a\":\"3\"}",
+            "hash": "sha256:8402b071e59007379058b53a50c0d377d706d70fd1c42588be2a908685a46e2c",
+            "truncated": false
+        }
+    },
+    {
+        "name": "form spaced and odd brackets",
+        "headers": {
+            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+        },
+        "body_b64": "YVsrXT0xJmFbK109MiZiWyt4XT0zJmNbYltkXT00JmVbZl1nW2hdPTUmK2VtYWlsPTYmaVtqXV09NyZrW10rW2xdPTg=",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": false,
+        "out": {
+            "body": {
+                "a": [
+                    "1",
+                    "2"
+                ],
+                "b": {
+                    " x": "3"
+                },
+                "c": {
+                    "b[d": "4"
+                },
+                "e": {
+                    "f": "5"
+                },
+                "email": "[REDACTED]",
+                "i": {
+                    "j": "7"
+                },
+                "k": [
+                    "8"
+                ]
+            },
+            "has_body": true,
+            "preview": "{\"a\":[\"1\",\"2\"],\"b\":{\" x\":\"3\"},\"c\":{\"b[d\":\"4\"},\"e\":{\"f\":\"5\"},\"email\":\"[REDACTED]\",\"i\":{\"j\":\"7\"},\"k\":[\"8\"]}",
+            "hash": "sha256:ae7d2fc0d2ac6b1f57d41186bbf703ef232f279bcbe956fd12af91ba81ca6ffd",
+            "truncated": false
+        }
+    },
+    {
+        "name": "form numeric keys",
+        "headers": {
+            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+        },
+        "body_b64": "YVswNV09eCZhW109eSZhWy0zXT16JmFbXT13JmJbMl09cCZiW109cSZjW109ciZjWzFdPXMmY1swXT10",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": false,
+        "out": {
+            "body": {
+                "a": {
+                    "05": "x",
+                    "0": "y",
+                    "-3": "z",
+                    "1": "w"
+                },
+                "b": {
+                    "2": "p",
+                    "3": "q"
+                },
+                "c": [
+                    "t",
+                    "s"
+                ]
+            },
+            "has_body": true,
+            "preview": "{\"a\":{\"05\":\"x\",\"0\":\"y\",\"-3\":\"z\",\"1\":\"w\"},\"b\":{\"2\":\"p\",\"3\":\"q\"},\"c\":[\"t\",\"s\"]}",
+            "hash": "sha256:1f1f22757422cb34b44a34939129b463721858bcf70f097ecc482db4d6a3f222",
+            "truncated": false
+        }
+    },
+    {
+        "name": "form largest index",
+        "headers": {
+            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+        },
+        "body_b64": "YVs5MjIzMzcyMDM2ODU0Nzc1ODA3XT14JmFbXT15JmJbOTIyMzM3MjAzNjg1NDc3NTgwN109MSZiW11bY109MiZjWzkyMjMzNzIwMzY4NTQ3NzU4MDhdPXomY1tdPXc=",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": false,
+        "out": {
+            "body": {
+                "a": {
+                    "9223372036854775807": "x"
+                },
+                "b": {
+                    "9223372036854775807": "1"
+                },
+                "c": {
+                    "9223372036854775808": "z",
+                    "0": "w"
+                }
+            },
+            "has_body": true,
+            "preview": "{\"a\":{\"9223372036854775807\":\"x\"},\"b\":{\"9223372036854775807\":\"1\"},\"c\":{\"9223372036854775808\":\"z\",\"0\":\"w\"}}",
+            "hash": "sha256:98e665f376c179df53433ed62aa089a6cb0ad6f31248990938e9f5be215c5bb5",
+            "truncated": false
+        }
+    },
+    {
+        "name": "form collisions",
+        "headers": {
+            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+        },
+        "body_b64": "YVtiXT0xJmE9MiZhW2NdPTMmZD0xJmRbXT0yJmRbXT0zJmVbZl1bZ109MSZlW2ZdPTI=",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": false,
+        "out": {
+            "body": {
+                "a": {
+                    "c": "3"
+                },
+                "d": [
+                    "2",
+                    "3"
+                ],
+                "e": {
+                    "f": "2"
+                }
+            },
+            "has_body": true,
+            "preview": "{\"a\":{\"c\":\"3\"},\"d\":[\"2\",\"3\"],\"e\":{\"f\":\"2\"}}",
+            "hash": "sha256:7553769cbab7b6732e43aa78459bcf603f05a076f0a62466a2e5554ba83f277d",
+            "truncated": false
+        }
+    },
+    {
+        "name": "form odd key",
+        "headers": {
+            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+        },
+        "body_b64": "d2UgaXJkPTE=",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": false,
+        "out": {
+            "body": null,
+            "has_body": false,
+            "preview": null,
+            "hash": "hmac-sha256:44d98e6c6d5b907df07b5885cc57e2c1423c91bb5c9c0a95ecc7dc8f6962a77a",
+            "truncated": false
+        }
+    },
+    {
+        "name": "xml under form",
+        "headers": {
+            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+        },
+        "body_b64": "PGE+MTwvYT4=",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": false,
+        "out": {
+            "body": null,
+            "has_body": false,
+            "preview": null,
+            "hash": "hmac-sha256:38bdbcf86b8d099065bab54e773843cb6ff5131d531f1792d0e9b80c0e933f75",
+            "truncated": false
+        }
+    },
+    {
+        "name": "json under form",
+        "headers": {
+            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"
+        },
+        "body_b64": "eyJzZWNyZXQiOiJzIiwidmFsdWUiOjF9",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": true,
+        "out": {
+            "body": {
+                "secret": "[REDACTED]",
+                "value": 1
+            },
+            "has_body": true,
+            "preview": "{\"secret\":\"[REDACTED]\",\"value\":1}",
+            "hash": "sha256:6cca5092b20d11f0c98c001cd30fa1c181fc21e11c89951801c6726457bea5a1",
+            "truncated": false
+        }
+    },
+    {
+        "name": "xml hash only",
+        "headers": {
+            "Content-Type": "application/xml"
+        },
+        "body_b64": "PGNhcmQ+PG51bWJlcj40MTExPC9udW1iZXI+PC9jYXJkPg==",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": false,
+        "out": {
+            "body": null,
+            "has_body": false,
+            "preview": null,
+            "hash": "hmac-sha256:310d8e77ed7e01670cda636f611cde6c6b432120a60db47c4fb837c9343283e3",
+            "truncated": false
+        }
+    },
+    {
+        "name": "xml without a key",
+        "headers": {
+            "Content-Type": "application/xml"
+        },
+        "body_b64": "PGEvPg==",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "",
+        "exact": false,
+        "out": {
+            "body": null,
+            "has_body": false,
+            "preview": null,
+            "hash": null,
+            "truncated": false
+        }
+    },
+    {
+        "name": "text preview mode",
+        "headers": {
+            "Content-Type": "text/plain"
+        },
+        "body_b64": "aGVsbG8g4YOl4YOQ4YOg4YOX4YOj4YOa4YOYIHdvcmxk",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": true,
+        "key": "derived-key",
+        "exact": true,
+        "out": {
+            "body": null,
+            "has_body": false,
+            "preview": "hello ქართული world",
+            "hash": "sha256:d378a965d6e748119c224cc4f437c6703f82f6ceba94e8e2d7b3d3ffbe8d09a6",
+            "truncated": false
+        }
+    },
+    {
+        "name": "binary",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body_b64": "eyJhIjoiACJ9",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": false,
+        "out": {
+            "body": null,
+            "has_body": false,
+            "preview": null,
+            "hash": null,
+            "truncated": false
+        }
+    },
+    {
+        "name": "invalid utf-8",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body_b64": "eyJhIjoi/yJ9",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": false,
+        "out": {
+            "body": null,
+            "has_body": false,
+            "preview": null,
+            "hash": null,
+            "truncated": false
+        }
+    },
+    {
+        "name": "empty",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body_b64": "",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": false,
+        "out": {
+            "body": null,
+            "has_body": false,
+            "preview": null,
+            "hash": null,
+            "truncated": false
+        }
+    },
+    {
+        "name": "over the capture limit",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body_b64": "eyJhIjoieHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4In0=",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 50,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": false,
+        "out": {
+            "body": null,
+            "has_body": false,
+            "preview": null,
+            "hash": null,
+            "truncated": false
+        }
+    },
+    {
+        "name": "truncated json",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body_b64": "eyJhIjoi4YOl4YOl4YOl4YOl4YOl4YOl4YOl4YOl4YOl4YOl4YOl4YOl4YOl4YOl4YOl4YOl4YOl4YOl4YOl4YOl4YOl4YOl4YOl4YOl4YOl4YOl4YOl4YOl4YOl4YOlIiwiYiI6InRhaWwifQ==",
+        "max": 40,
+        "preview": 20,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": true,
+        "out": {
+            "body": null,
+            "has_body": false,
+            "preview": "{\"a\":\"ქქქქ",
+            "hash": "sha256:403e163d79d20a953f74778819b6bc58ecd36017966bd026e54e598481aa24fd",
+            "truncated": true
+        }
+    },
+    {
+        "name": "at the limit",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body_b64": "eyJhIjoiMTIzNDUifQ==",
+        "max": 13,
+        "preview": 13,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": true,
+        "out": {
+            "body": {
+                "a": "12345"
+            },
+            "has_body": true,
+            "preview": "{\"a\":\"12345\"}",
+            "hash": "sha256:f29e724a6fb28f3fb2f621729e4ae9432f3e2723b32cd800eca148fb677cb319",
+            "truncated": false
+        }
+    },
+    {
+        "name": "one over the limit",
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body_b64": "eyJhIjoiMTIzNDU2In0=",
+        "max": 13,
+        "preview": 5,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": true,
+        "out": {
+            "body": null,
+            "has_body": false,
+            "preview": "{\"a\":",
+            "hash": "sha256:61954c67110afb037198d17456ecc12730d35691d53a9b72c5a5664e274102b5",
+            "truncated": true
+        }
+    },
+    {
+        "name": "sensitive headers",
+        "headers": {
+            "Authorization": "Bearer t",
+            "Content-Type": "application/json"
+        },
+        "body_b64": "eyJhIjoxfQ==",
+        "max": 32768,
+        "preview": 4096,
+        "capture": 1048576,
+        "store_undecodable": false,
+        "key": "derived-key",
+        "exact": true,
+        "out": {
+            "body": {
+                "a": 1
+            },
+            "has_body": true,
+            "preview": "{\"a\":1}",
+            "hash": "sha256:015abd7f5cc57a2dd94b7590f04ad8084273905ee33ec5cebeae62276a97f862",
+            "truncated": false
+        }
+    }
+]
