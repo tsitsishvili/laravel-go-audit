@@ -57,7 +57,9 @@ docker run --rm -p 9200:9200 -e discovery.type=single-node -e xpack.security.ena
 `TestWritesBesideALaravelApplication`, in `activity` and in `httplog`, is for checking by hand that a Laravel
 application with `elastic-audit` shows what this package writes. It takes its settings from the `ELASTIC_AUDIT_*`
 variables of the process and deletes nothing. Give it the Laravel application's prefix, which is its `APP_NAME` in
-lower snake case unless `ELASTIC_AUDIT_INDEX_PREFIX` sets it there, and set `ELASTIC_AUDIT_TEST_BESIDE=written`:
+lower snake case unless `LOG_ELASTICSEARCH_INDEX_PREFIX` sets it there. Give it the Laravel side's replicas and
+lifecycle settings too, or setup refuses, as it should; `docs/configuration.md` pairs the names. Then set
+`ELASTIC_AUDIT_TEST_BESIDE=written`:
 
 ```shell
 docker run --rm -v "$PWD":/src -w /src -v "$PWD/../laravel-go-elastic":/laravel-go-elastic:ro -v lge-gomod:/go/pkg/mod -v lge-gocache:/root/.cache/go-build --network packages_default -e ELASTICSEARCH_TEST_URL=http://elasticsearch:9200 -e ELASTIC_AUDIT_TEST_BESIDE=written -e ELASTIC_AUDIT_INDEX_PREFIX=your_laravel_prefix -e ELASTIC_AUDIT_REPLICAS=0 golang:1.27 go test -p 1 -run TestWritesBesideALaravelApplication -v ./...
@@ -108,9 +110,10 @@ It fails when a file is not formatted, `go vet` finds a problem, `go.mod` or `go
 - **Startup never contacts Elasticsearch.** An application must boot while the cluster is down.
 - **Setup never destroys.** It does not delete, roll over, or change what exists, unless `--replace` says so, because
   other applications may use the same names. A queued write never creates an index (`require_alias=true`).
-- **A new setting** gets an `ELASTIC_AUDIT_*` variable named as in the Laravel package, a field on the `Config` it
-  belongs to, the Laravel package's default, a startup check if a value can be wrong, and a row in
-  [docs/configuration.md](docs/configuration.md).
+- **A new setting** gets an `ELASTIC_AUDIT_*` variable, a field on the `Config` it belongs to, the Laravel package's
+  default when it has the same setting, a startup check if a value can be wrong, and rows in
+  [docs/configuration.md](docs/configuration.md): one with the variable, and one that pairs it with the Laravel
+  package's name.
 - **A mapping change** raises the log's `SchemaVersion`, and the changelog says how to move to it (see
   [docs/indexes.md](docs/indexes.md#after-a-mapping-change)).
 - **Tests use the exported API.** They live in the `_test` packages and build an application with `laraveltest`, as

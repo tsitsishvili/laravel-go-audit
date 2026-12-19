@@ -142,7 +142,8 @@ Check, in order:
 4. **The error reports are quiet.** See [in the error reports](#in-the-error-reports).
 5. **The indexes are in place.** Run `laravel elastic-audit:health`.
 6. **The names match.** A Laravel application's dashboards read its own read aliases. Compare its prefix with this
-   application's: they differ when the two `APP_NAME`s differ and no `ELASTIC_AUDIT_INDEX_PREFIX` is set.
+   application's: they differ when the two `APP_NAME`s differ and neither side sets its prefix, which is
+   `ELASTIC_AUDIT_INDEX_PREFIX` here and `LOG_ELASTICSEARCH_INDEX_PREFIX` in the Laravel package.
 7. **The filters match.** A Go service writes `execution.type` `http` or `unknown`, and its own `service.name`.
 
 A document becomes visible to search about a second after it is written.

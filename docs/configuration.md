@@ -4,6 +4,7 @@
 - [Names](#names)
 - [Settings in code](#settings-in-code)
 - [Startup checks](#startup-checks)
+- [Beside the Laravel package](#beside-the-laravel-package)
 
 The connection to Elasticsearch is set by [`laravel-go-elastic`](https://github.com/tsitsishvili/laravel-go-elastic),
 with `ELASTICSEARCH_URL` and its credentials. This page covers the settings of the audit logs.
@@ -11,8 +12,10 @@ with `ELASTICSEARCH_URL` and its credentials. This page covers the settings of t
 ## Environment variables
 
 The package reads these when the application starts. Laravel Go reads them from the process environment and the
-`.env` file, and tests may set them with `laraveltest.Env`. They have the names and defaults of the Laravel package
-`elastic-audit`, so one `.env` can serve both. A variable set to an empty value counts as unset.
+`.env` file, and tests may set them with `laraveltest.Env`. A variable set to an empty value counts as unset.
+
+The names are this package's own. The Laravel package `elastic-audit` reads the same settings under other names, with
+the same defaults but one; [beside the Laravel package](#beside-the-laravel-package) pairs them.
 
 ### Indexes and the queue
 
@@ -166,3 +169,32 @@ The application does not start when:
 - `activity.Model` is given a type that is not a struct.
 
 [Troubleshooting](troubleshooting.md#at-startup) lists each message and what to change.
+
+## Beside the Laravel package
+
+The Laravel package `elastic-audit` (v6.1) reads the same settings under other names. An application of each that
+share indexes need these to agree, each in its own `.env`:
+
+| This package | Laravel package | Must agree to share indexes |
+| --- | --- | --- |
+| `ELASTIC_AUDIT_INDEX_PREFIX` | `LOG_ELASTICSEARCH_INDEX_PREFIX` | yes, or the same `APP_NAME` |
+| `ELASTIC_AUDIT_REPLICAS` | `LOG_ELASTICSEARCH_REPLICAS` | yes |
+| `ELASTIC_AUDIT_LIFECYCLE_ENABLED` | `LOG_ELASTICSEARCH_LIFECYCLE_ENABLED` | yes |
+| `ELASTIC_AUDIT_LIFECYCLE_POLICY` | `LOG_ELASTICSEARCH_LIFECYCLE_POLICY` | yes |
+| `ELASTIC_AUDIT_ROLLOVER_MAX_AGE` | `LOG_ELASTICSEARCH_ROLLOVER_MAX_AGE` | yes |
+| `ELASTIC_AUDIT_ROLLOVER_MAX_SHARD_SIZE` | `LOG_ELASTICSEARCH_ROLLOVER_MAX_SHARD_SIZE` | yes |
+| `ELASTIC_AUDIT_LIFECYCLE_DELETE_ENABLED` | `LOG_ELASTICSEARCH_LIFECYCLE_DELETE_ENABLED` | yes |
+| `ELASTIC_AUDIT_LIFECYCLE_DELETE_AFTER` | `LOG_ELASTICSEARCH_LIFECYCLE_DELETE_AFTER` | yes |
+| `ELASTIC_AUDIT_<LOG>_ALIAS`, `_INDEX`, `_WRITE_ALIAS` | `index_alias` and `index_alias_write` in `config/activity_logs.php` and `config/http_logs.php` | see [indexes of its own](indexes.md#indexes-of-its-own) |
+| `ELASTIC_AUDIT_QUEUE` | `ACTIVITY_LOGS_QUEUE`, `HTTP_LOGS_QUEUE` | no |
+| `ELASTIC_AUDIT_ACTIVITY_LOGS_ENABLED`, `_RETENTION_DAYS`, `_RETAIN_FOREVER` | `ACTIVITY_LOGS_ENABLED`, `_RETENTION_DAYS`, `_RETAIN_FOREVER` | no |
+| `ELASTIC_AUDIT_HTTP_LOGS_ENABLED` | `HTTP_LOGS_ENABLED`, which is off unless set there | no |
+| `ELASTIC_AUDIT_HTTP_LOGS_SAMPLE_RATE`, `_RETENTION_DAYS`, `_RETAIN_FOREVER`, `_BODY_PREVIEW_BYTES`, `_BODY_MAX_BYTES`, `_BODY_CAPTURE_MAX_BYTES`, `_UNDECODABLE_BODY_MODE`, `_PAYMENT_BODY_MODE` | `HTTP_LOGS_` and the same name | no |
+
+The settings that must agree shape the policy and the templates the two share. When they differ, setup stops and says
+what differs, and changes nothing: see [elastic-audit:setup](indexes.md#elastic-auditsetup). The others decide only
+what each application writes.
+
+The connection is set apart on each side: `ELASTICSEARCH_URL` and its credentials here, through
+[`laravel-go-elastic`](https://github.com/tsitsishvili/laravel-go-elastic), and `LOG_ELASTICSEARCH_HOST`, `_PORT`,
+`_SCHEME` and its credentials in the Laravel package.

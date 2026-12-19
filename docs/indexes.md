@@ -50,8 +50,9 @@ write into the same indexes, and share one index template per log and one lifecy
 
 Setup never changes a template or policy that is already there, so the two cannot overwrite each other. If the Go
 service's settings would install a different one, setup stops and says what differs: see
-[elastic-audit:setup](#elastic-auditsetup). Keep the shared settings equal in both `.env` files: the replicas, the
-rollover and the deletion.
+[elastic-audit:setup](#elastic-auditsetup). Keep the settings they share equal on both sides: the replicas, the
+rollover and the deletion. The two packages name them differently; the configuration guide
+[pairs the names](configuration.md#beside-the-laravel-package).
 
 To share the Laravel application's indexes from a service with another `APP_NAME`, give it the Laravel application's
 prefix:
